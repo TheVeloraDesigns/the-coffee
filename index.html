@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'ELITE | Luxury Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        /* --- Glass Nav --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), var(--dark-bg)),
+                        url('https://images.unsplash.com/photo-1497933322477-91100cde3b53?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-weight: 200;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            padding: 15px 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.5s;
+        }
+
+        .cta-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        /* --- Menu Section --- */
+        .menu-container {
+            padding: 100px 8%;
+            min-height: 150vh;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+        }
+
+        .section-title div {
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            margin: 20px auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .coffee-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .coffee-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--gold);
+        }
+
+        .img-box {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .coffee-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        .card-content p {
+            font-size: 0.85rem;
+            color: #aaa;
+            font-weight: 300;
+        }
+
+        /* --- Map Bar --- */
+        .map-section {
+            height: 450px;
+            width: 100%;
+            margin-top: 100px;
+            filter: grayscale(1) invert(1);
+            opacity: 0.6;
+        }
+
+        /* --- WhatsApp --- */
+        .whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            color: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .credit {
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 4px;
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">L'ELITE</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#location">Location</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <p>Est. 2026</p>
+        <h1>Pure Luxury.</h1>
+        <a href="#menu" class="cta-btn">Order Now</a>
+    </section>
+
+    <section class="menu-container" id="menu">
+        <div class="section-title">
+            <h2>The Menu</h2>
+            <div></div>
+            <p>Sourced from the highlands of Ethiopia and Brazil</p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Row 1 -->
+            <div class="coffee-card">
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?q=80&w=1974&auto=format&fit=crop" alt="Latte"></div>
+                <div class="card-content">
+                    <h3>Velvet Latte</h3>
+                    <p>Micro-foam milk poured over double-shot gold roast arabica.</p>
+                </div>
+            </div>
+            <div class="coffee-card">
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop" alt="Espresso"></div>
+                <div class="card-content">
+                    <h3>Noir Espresso</h3>
+                    <p>Intense, dark, and smooth. The pure essence of coffee.</p>
+                </div>
+            </div>
+            <div class="coffee-card">
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?q=80&w=1964&auto=format&fit=crop" alt="Cappuccino"></div>
+                <div class="card-content">
+                    <h3>Royal Cap</h3>
+                    <p>Dusted with 24k edible gold cocoa for a royal finish.</p>
+                </div>
+            </div>
+            <!-- Row 2 -->
+            <div class="coffee-card">
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop" alt="Mocha"></div>
+                <div class="card-content">
+                    <h3>Silk Mocha</h3>
+                    <p>Swiss dark chocolate melted into rich espresso cream.</p>
+                </div>
+            </div>
+            <div class="coffee-card">
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=1974&auto=format&fit=crop" alt="Cold Brew"></div>
+                <div class="card-content">
+                    <h3>Artic Brew</h3>
+                    <p>Slow-dripped for 18 hours for maximum caffeine clarity.</p>
+                </div>
+            </div>
+            <div class="coffee-card">
+                <div class="img-box"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?q=80&w=1974&auto=format&fit=crop" alt="Affogato"></div>
+                <div class="card-content">
+                    <h3>Glass Affogato</h3>
+                    <p>Madagascar vanilla bean gelato drowned in ristretto.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <iframe class="map-section" id="location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.215707164965!2d-73.98784412404668!3d40.7579809713866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"></iframe>
+
+    <a href="https://wa.me/YOUR_NUMBER" class="whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 L'ELITE ROASTERS</p>
+        <div class="credit">by Hardik</div>
+    </footer>
+
+</body>
+</html>
